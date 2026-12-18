@@ -1,0 +1,264 @@
+/* One column, after andrewlau.dev: its tokens and metrics one to one (dark,
+   grain, Schibsted Grotesk, hierarchy from size and opacity), minus the car. */
+
+/* tokens ---------------------------------------------------------------- */
+
+.col {
+  --bg: #060606;
+  --fg: #ecebe7;
+  --fg-2: hsl(40 10% 92% / 0.62);
+  --fg-3: hsl(40 10% 92% / 0.38);
+  --rule: hsl(40 10% 92% / 0.13);
+  --hover-bg: hsl(40 10% 92% / 0.04);
+  --font: var(--col-font), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --col: 700px;
+  --pad: clamp(1.5rem, 5vw, 2.5rem);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  color-scheme: dark;
+}
+
+.col *,
+.col *::before,
+.col *::after { box-sizing: border-box; }
+
+.col p { margin: 0; }
+.col ul { margin: 0; padding: 0; list-style: none; }
+.col a { color: inherit; }
+.col ::selection { background: var(--fg); color: var(--bg); }
+.col :focus-visible { outline: 1.5px solid var(--fg); outline-offset: 3px; }
+
+/* the grain */
+.col::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.col-skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.6em 1em;
+  background: var(--fg);
+  color: var(--bg) !important;
+  font-size: 0.75rem;
+}
+.col-skip:focus { left: 0; }
+
+/* the column ------------------------------------------------------------ */
+
+.col-stage {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.col-page {
+  width: min(100% - 2 * var(--pad), var(--col));
+  margin-inline: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.9rem, 2.2vh, 1.4rem);
+  padding-block: clamp(1.5rem, 5vh, 3rem) clamp(0.5rem, 1.5vh, 0.9rem);
+}
+
+.col-foot {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2 * var(--pad), var(--col));
+  margin-inline: auto;
+  padding-block: 0.9rem clamp(0.9rem, 3.5vh, 2rem);
+  font-size: 0.78rem;
+  color: var(--fg-3);
+}
+
+/* intro ----------------------------------------------------------------- */
+
+.col-name {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(1.8rem, 1.2rem + 2vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.col-role {
+  margin-top: 0.4rem !important;
+  font-size: 0.85rem;
+  color: var(--fg-3);
+}
+
+.col-bio {
+  max-width: 54ch;
+  margin-top: 1rem !important;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--fg-2);
+}
+
+/* tabs ------------------------------------------------------------------ */
+
+.col-tabs {
+  display: flex;
+  gap: 1.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.col-tab {
+  position: relative;
+  padding: 0 0 0.55rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+  color: var(--fg-3);
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.col-tab:hover { color: var(--fg-2); }
+.col-tab.is-active { color: var(--fg); }
+
+.col-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--fg);
+}
+
+/* panels ---------------------------------------------------------------- */
+
+.col-panels {
+  min-height: 214px;
+  max-height: 288px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-right: -0.85rem;
+  padding-right: 0.85rem;
+  scrollbar-width: thin;
+  scrollbar-color: hsl(40 10% 92% / 0.3) hsl(40 10% 92% / 0.05);
+}
+
+.col-panels::-webkit-scrollbar { width: 6px; }
+.col-panels::-webkit-scrollbar-track { background: hsl(40 10% 92% / 0.05); border-radius: 3px; }
+.col-panels::-webkit-scrollbar-thumb { background: hsl(40 10% 92% / 0.3); border-radius: 3px; }
+.col-panels::-webkit-scrollbar-thumb:hover { background: hsl(40 10% 92% / 0.45); }
+
+.col-panel:focus-visible { outline-offset: 2px; }
+
+.col-group + .col-group { margin-top: 0.85rem; }
+
+.col-label {
+  margin-bottom: 0.1rem !important;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+.col-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.22rem 0;
+  text-decoration: none;
+}
+
+.col-row__name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.9rem;
+  color: hsl(40 10% 92% / 0.86);
+  transition: color 0.18s ease;
+}
+
+.col-row__name em {
+  font-style: normal;
+  margin-left: 0.55rem;
+  font-size: 0.81rem;
+  color: var(--fg-3);
+}
+
+.col-row__year {
+  flex: 0 0 auto;
+  font-size: 0.78rem;
+  color: var(--fg-3);
+  font-variant-numeric: tabular-nums;
+}
+
+a.col-row:hover .col-row__name,
+a.col-row:hover .col-row__year { color: var(--fg); }
+
+a.col-row .col-row__label {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--fg-3);
+}
+
+a.col-row:hover .col-row__label { text-decoration-color: var(--fg); }
+
+/* links ----------------------------------------------------------------- */
+
+.col-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+}
+
+.col-links a {
+  font-size: 0.86rem;
+  color: var(--fg-2);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--fg-3);
+  transition: color 0.18s ease;
+}
+
+.col-links a:hover { color: var(--fg); }
+
+/* responsive, motion ---------------------------------------------------- */
+
+@media (max-width: 700px) {
+  .col { height: auto; min-height: 100svh; overflow: visible; }
+  .col-panels { min-height: 0; }
+  .col-tabs { gap: 1.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .col *,
+  .col *::before,
+  .col *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
