@@ -81,7 +81,7 @@ export const tabs = [
       },
       {
         label: "Awards",
-        items: [{ name: "National Merit Scholar" }, { name: "1590 SAT" }],
+        items: [{ name: "National Merit Scholar", note: "(1590 SAT)" }],
       },
     ],
   },
